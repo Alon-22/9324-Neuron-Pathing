@@ -264,12 +264,18 @@ public class NeuronDrive {
      * @param mirrored flip forward/back field heading, e.g. for a mirrored red/blue alliance start
      */
     public void fieldCentric(Gamepad gamepad, double headingRad, boolean mirrored) {
-        double y = -gamepad.left_stick_y;
-        double x = gamepad.left_stick_x;
-        double rx = gamepad.right_stick_x;
+        fieldCentric(-gamepad.left_stick_y, gamepad.left_stick_x, gamepad.right_stick_x,
+                headingRad + (mirrored ? Math.PI : 0));
+    }
 
-        double h = headingRad + (mirrored ? Math.PI : 0);
-
+    /**
+     * Field-centric mecanum drive from raw values instead of a gamepad, for when something
+     * other than the right stick does the turning (e.g. auto-aim).
+     * @param y forward, -1..1
+     * @param x strafe right, -1..1
+     * @param rx turn, -1..1, same sign as the right stick's x
+     */
+    public void fieldCentric(double y, double x, double rx, double h) {
         double rotX = x * Math.cos(-h) - y * Math.sin(-h);
         double rotY = x * Math.sin(-h) + y * Math.cos(-h);
         rotX *= 1.1; // counteract strafing being slightly weaker than forward/back

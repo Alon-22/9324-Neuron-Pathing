@@ -1,0 +1,2 @@
+package com.qualcomm.robotcore.hardware;
+public class DcMotor implements DcMotorSimple { public enum RunMode { STOP_AND_RESET_ENCODER, RUN_WITHOUT_ENCODER, RUN_TO_POSITION } public enum ZeroPowerBehavior { BRAKE, FLOAT } public double power; public void setMode(RunMode m){} public void setDirection(Direction d){} public void setZeroPowerBehavior(ZeroPowerBehavior b){} public void setPower(double p){power=p;} public void setTargetPosition(int p){} public int getCurrentPosition(){return 0;} }

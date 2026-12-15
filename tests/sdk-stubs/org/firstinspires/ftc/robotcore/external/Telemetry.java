@@ -1,0 +1,2 @@
+package org.firstinspires.ftc.robotcore.external;
+public class Telemetry { public void addData(String k,Object v){} public void addData(String k,String fmt,Object... args){} public void addLine(String s){} public void update(){} public Log log(){return new Log();} public static class Log { public void add(String s){} } }

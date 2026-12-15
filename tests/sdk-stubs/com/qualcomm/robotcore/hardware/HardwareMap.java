@@ -1,0 +1,2 @@
+package com.qualcomm.robotcore.hardware;
+public class HardwareMap { private final java.util.Map<String,Object> devices=new java.util.HashMap<>(); public <T> T get(Class<T> type,String name){try{if(!devices.containsKey(name))devices.put(name,type.getDeclaredConstructor().newInstance()); return type.cast(devices.get(name));}catch(Exception e){throw new RuntimeException(e);}} }
